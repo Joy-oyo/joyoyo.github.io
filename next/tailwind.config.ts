@@ -1,0 +1,54 @@
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
+  theme: {
+    extend: {
+      colors: {
+        ink: {
+          50: "#f5f5f0",
+          100: "#e9e9e2",
+          900: "#0a0a12",
+          950: "#050508",
+        },
+        klein: "#002FA7",
+        beige: "#e8e1d0",
+      },
+      fontFamily: {
+        serif: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
+        sans: ["var(--font-geist-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
+      },
+      animation: {
+        "float-slow": "float 8s ease-in-out infinite",
+        "shimmer": "shimmer 3s linear infinite",
+        "grain": "grain 8s steps(10) infinite",
+      },
+      keyframes: {
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-10px)" },
+        },
+        shimmer: {
+          "0%": { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
+        },
+        grain: {
+          "0%,100%": { transform: "translate(0,0)" },
+          "10%": { transform: "translate(-5%,-10%)" },
+          "20%": { transform: "translate(-15%,5%)" },
+          "30%": { transform: "translate(7%,-25%)" },
+          "40%": { transform: "translate(-5%,25%)" },
+          "50%": { transform: "translate(-15%,10%)" },
+          "60%": { transform: "translate(15%,0%)" },
+          "70%": { transform: "translate(0%,15%)" },
+          "80%": { transform: "translate(3%,35%)" },
+          "90%": { transform: "translate(-10%,10%)" },
+        },
+      },
+    },
+  },
+  plugins: [],
+};
+
+export default config;
